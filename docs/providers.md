@@ -15,7 +15,6 @@ How each provider signs in and what its card shows.
 | Claude | Browser (claude.ai OAuth) | Session, Weekly, Sonnet, Fable, Extra Usage, Rate Limit Resets |
 | ChatGPT | Browser (OpenAI OAuth), with a device-code fallback | Session, Weekly, Spark, Spark Weekly, Extra Usage, Credit Limit, Rate Limit Resets, Today, Yesterday, Last 30 Days |
 | Cursor | Browser (cursor.com) | Total Usage, Cursor Models, Other Models, Extra Usage, Grok Bot, Requests, Credits, Today, Yesterday, Last 30 Days |
-| Antigravity | Browser (Google OAuth) | Gemini 5h, Gemini, Argon, Claude 5h, Claude |
 | Copilot | Device code (GitHub or GHE.com) | Credits, Extra Usage, Chat, Completions |
 | Copilot organization | Organization and token | Org Credits, Org Spend |
 | Devin | Browser (Windsurf), then a pasted token | Daily, Weekly, Extra Usage |
@@ -36,7 +35,6 @@ did. The token is stored in the app's Keychain.
 | Claude | `user:profile` | The token cannot run inference, create API keys, or reach Claude Code sessions, MCP servers, or uploads. |
 | ChatGPT | `openid profile email offline_access` | Plain OpenID Connect. The email names the account. |
 | Cursor | none | Cursor's sign-in returns a dashboard session with no scopes. |
-| Antigravity | `cloud-platform`, `userinfo.email` | Google's quota API requires `cloud-platform`. |
 | Copilot | `read:user` (ignored by GitHub) | GitHub ignores the scopes a GitHub App asks for, so OpenUsage cannot narrow the token. It reads only your login and your quota with it. |
 | Copilot organization | none; you create the token | A fine-grained personal access token with Organization permissions, Administration, Read-only, from an organization owner or billing manager. |
 | Devin | `openid profile email` | OpenUsage trades the token for the account's API key, the same key Windsurf's editor plugins use. |
@@ -99,14 +97,6 @@ How the history is read:
 - Days are kept in memory, so the first refresh after a launch reads all 30 days again.
 - A failed day adds nothing to a range.
 - If Cursor rate-limits a read, the retry waits for its Retry-After, or an hour.
-
-## Antigravity
-
-- Sign in with Google in your browser.
-- The card shows the Gemini and Claude pools (5-hour and weekly) and the Argon weekly window.
-- Quota requests identify as the Antigravity hub client so Google includes the separate Argon window.
-- If the project has no quota subscription, the card explains the access issue. If the project
-  lookup failed, refresh again.
 
 ## Copilot
 

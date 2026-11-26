@@ -63,21 +63,6 @@ extension AccountProviderRuntime {
                 .history(key: "yesterday", provider: provider, .window(.yesterday, .spend, then: .tokens)),
                 .history(key: "last30", provider: provider, .window(.lastDays(30), .spend, then: .tokens))
             ]
-        case .antigravity:
-            [
-                .percent(key: "geminiPro", provider: provider, title: "Gemini 5h",
-                         metricLabel: AntigravityMetric.sessionLabel, sessionStartSignal: .zeroUsage)
-                    .exportingLimit("geminiSession", unit: "percent"),
-                .percent(key: "geminiWeekly", provider: provider, title: "Gemini", metricLabel: AntigravityMetric.weeklyLabel)
-                    .exportingLimit("geminiWeekly", unit: "percent"),
-                .percent(key: "argonWeekly", provider: provider, title: "Argon", metricLabel: AntigravityMetric.argonWeeklyLabel)
-                    .exportingLimit("argonWeekly", unit: "percent"),
-                .percent(key: "claude", provider: provider, title: "Claude 5h",
-                         metricLabel: AntigravityMetric.claudeLabel, sessionStartSignal: .zeroUsage)
-                    .exportingLimit("nonGeminiSession", unit: "percent"),
-                .percent(key: "claudeWeekly", provider: provider, title: "Claude", metricLabel: AntigravityMetric.claudeWeeklyLabel)
-                    .exportingLimit("nonGeminiWeekly", unit: "percent")
-            ]
         case .copilot where account.organization != nil:
             [
                 .values(key: "orgCredits", provider: provider, title: "Org Credits")
